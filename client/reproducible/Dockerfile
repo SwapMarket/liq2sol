@@ -1,7 +1,7 @@
 # The page's build environment, pinned so anyone can build the same bytes. scripts/build-page.sh uses it; see client/reproducible/README.md.
 # Everything is pinned: the base image by digest, Debian packages to one snapshot date, wasm-bindgen to the version in
 # client/wasm/Cargo.lock (passed in), and binaryen by its tarball's hash. Always run as linux/amd64.
-FROM rust:1.99.1-slim-trixie@sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d7
+FROM rust:1.100.1-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578
 
 ARG DEBIAN_SNAPSHOT=20261115T000000Z
 RUN printf 'deb [check-valid-until=no] https://snapshot.debian.org/archive/debian/%s trixie main\n' "$DEBIAN_SNAPSHOT" > /etc/apt/sources.list \
